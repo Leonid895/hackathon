@@ -1,0 +1,33 @@
+/* Calendar teaser */
+.calendar-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 48px max(32px, calc((100% - 1240px) / 2));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #e9eff7;
+}
+
+.calendar-strip h2 {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 28px;
+}
+
+.calendar-strip p {
+  max-width: 580px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .calendar-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 42px 22px;
+  }
+}

@@ -1,16 +1,43 @@
-# React + Vite
+# Актив молодёжи ППК «ВСК»
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сайт-визитка для молодых специалистов, студентов и выпускников.
 
-Currently, two official plugins are available:
+## Запуск на компьютере
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Нужен Node.js (LTS).
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+После запуска Vite напечатает локальный адрес. Обычно это http://localhost:5173.
 
-## Expanding the ESLint configuration
+## Сборка
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run preview
+```
+
+## Структура проекта
+
+- `src/pages` — отдельные страницы сайта.
+- `src/components` — общие шапка, подвал и layout.
+- `src/data/siteContent.js` — тексты, направления и контактные данные.
+- `src/styles` — общие стили.
+- `public` — статические файлы.
+- `src/assets` — изображения, которые импортируются в компоненты.
+
+Маршруты: главная `/#/`, история `/#/history`, стажировка `/#/internship`.
+
+## Публикация
+
+Проект собирается через Vite и публикуется на GitHub Pages с помощью GitHub Actions.
+После включения Pages (Settings → Pages → Source → GitHub Actions) каждая новая отправка в `main` запускает сборку и публикацию.
+
+## Контактные данные
+
+Общие контакты компании указаны в `src/data/siteContent.js`. Персональную ссылку руководителя в МАХ можно добавить в поле `managerMax`, когда она будет известна.
+
+Форма стажировки открывает почтовое приложение пользователя и готовит письмо. Серверной отправки и базы заявок в этой версии нет.
