@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
-import { contacts } from '../data/siteContent.js';
+import { contacts, socialLinks } from '../data/siteContent.js';
 
 export default function SiteFooter() {
   return (
@@ -33,9 +33,14 @@ export default function SiteFooter() {
           <a href={'tel:' + contacts.phone.replace(/[^+\d]/g, '')}>
             <Phone size={16} /> {contacts.phone}
           </a>
-          <a href={contacts.maxChannel} target="_blank" rel="noreferrer">
-            МАХ «Военстрой» <ArrowUpRight size={15} />
-          </a>
+          <div className="footer-socials">
+            <h4>Мы в соцсетях</h4>
+            {socialLinks.map((social) => (
+              <a href={social.href} target="_blank" rel="noreferrer" key={social.label}>
+                {social.label} <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </div>
           <a href={contacts.companySite} target="_blank" rel="noreferrer">
             Официальный сайт ППК «ВСК» <ArrowUpRight size={15} />
           </a>
