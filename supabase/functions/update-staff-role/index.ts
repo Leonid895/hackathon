@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { getCorsHeaders, isAllowedOrigin } from '../_shared/cors.ts';
+import { getSupabasePublishableKey, getSupabaseSecretKey } from '../_shared/supabase-keys.ts';
 
 type RoleUpdatePayload = {
   userId?: unknown;
@@ -32,10 +33,10 @@ Deno.serve(async (request: Request) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const publishableKey = getSupabasePublishableKey();
+  const serviceRoleKey = getSupabaseSecretKey();
 
-  if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+  if (!supabaseUrl || !publishableKey || !serviceRoleKey) {
     return jsonResponse({ error: 'Сервис управления ролями пока не настроен.' }, 503, cors);
   }
 
@@ -47,7 +48,7 @@ Deno.serve(async (request: Request) => {
   }
 
   try {
-    const authClient = createClient(supabaseUrl, anonKey, {
+    const authClient = createClient(supabaseUrl, publishableKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     });
     const { data: userData, error: userError } = await authClient.auth.getUser(token);
