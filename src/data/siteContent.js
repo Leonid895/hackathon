@@ -12,6 +12,9 @@ export const contacts = {
 export const socialLinks = [
   { label: 'ВКонтакте', href: 'https://vk.com/vskmo' },
   { label: 'Telegram', href: 'https://t.me/vskmo' },
+  { label: 'Одноклассники', href: 'https://ok.ru/vskmo' },
+  { label: 'Дзен', href: 'https://dzen.ru/vskmo' },
+  { label: 'YouTube', href: 'https://youtube.com/c/vskmo' },
   { label: 'МАХ', href: 'https://max.ru/vskmo' },
 ];
 
