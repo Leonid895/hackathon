@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { getCorsHeaders, isAllowedOrigin } from '../_shared/cors.ts';
+import { getSupabasePublishableKey, getSupabaseSecretKey } from '../_shared/supabase-keys.ts';
 
 type InvitePayload = {
   email?: unknown;
@@ -37,11 +38,11 @@ Deno.serve(async (request: Request) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const publishableKey = getSupabasePublishableKey();
+  const serviceRoleKey = getSupabaseSecretKey();
   const inviteRedirectUrl = Deno.env.get('INVITE_REDIRECT_URL');
 
-  if (!supabaseUrl || !anonKey || !serviceRoleKey || !inviteRedirectUrl) {
+  if (!supabaseUrl || !publishableKey || !serviceRoleKey || !inviteRedirectUrl) {
     return jsonResponse({ error: 'Сервис приглашений пока не настроен.' }, 503, cors);
   }
 
@@ -53,7 +54,7 @@ Deno.serve(async (request: Request) => {
   }
 
   try {
-    const authClient = createClient(supabaseUrl, anonKey, {
+    const authClient = createClient(supabaseUrl, publishableKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     });
     const { data: userData, error: userError } = await authClient.auth.getUser(token);
