@@ -12,3 +12,6 @@ verify_jwt = true
 
 [functions.update-staff-role]
 verify_jwt = true
+
+[functions.set-staff-active]
+verify_jwt = true

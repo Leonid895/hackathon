@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Локальные логи и временные файлы Supabase
+postgres-debug.json
+supavisor-debug.json
+supabase/.temp/
+
+# Local diagnostics and Supabase temporary files
+postgres-debug.json
+supavisor-debug.json
+supabase/.temp/
