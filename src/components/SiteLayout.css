@@ -106,6 +106,7 @@
   background: var(--blue);
   color: white;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .header-contact:hover, .button:hover {
