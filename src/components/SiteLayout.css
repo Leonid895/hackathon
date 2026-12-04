@@ -106,10 +106,15 @@
   background: var(--blue);
   color: white;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .header-contact:hover, .button:hover {
   transform: translateY(-2px);
+}
+
+.mobile-contact-link {
+  display: none;
 }
 
 .mobile-menu-button {
@@ -183,6 +188,20 @@
   color: white;
 }
 
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.footer-socials h4 {
+  margin: 0 0 1px;
+  color: white;
+  font-size: 11px;
+}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -244,6 +263,11 @@
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
+  }
+
+  .mobile-contact-link {
+    display: block;
+    color: var(--blue);
   }
 
   .nav-link {

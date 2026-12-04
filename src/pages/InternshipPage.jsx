@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { contacts, internshipAreas, internshipBenefits } from '../data/siteContent.js';
+import { internshipAreas, internshipBenefits } from '../data/siteContent.js';
+import { sendForm } from '../utils/submitForm.js';
 import './InternshipPage.css';
 
 const heroImage = `${import.meta.env.BASE_URL}hero.jpg`;
 
 export default function InternshipPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
   const location = useLocation();
 
   useEffect(() => {
@@ -19,27 +20,18 @@ export default function InternshipPage() {
     });
   }, [location.search]);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    const formElement = event.currentTarget;
+    setStatus('sending');
 
-    const form = new FormData(event.currentTarget);
-    const name = form.get('name');
-    const email = form.get('email');
-    const phone = form.get('phone') || 'Не указан';
-    const position = form.get('position');
-    const message = form.get('message') || 'Нет дополнительного комментария';
-
-    const subject = encodeURIComponent('Заявка на стажировку в ППК «ВСК»');
-    const body = encodeURIComponent(
-      'Имя: ' + name + '\n' +
-      'Почта: ' + email + '\n' +
-      'Телефон: ' + phone + '\n' +
-      'Направление: ' + position + '\n' +
-      'Комментарий: ' + message
-    );
-
-    window.location.href = 'mailto:' + contacts.email + '?subject=' + subject + '&body=' + body;
-    setSubmitted(true);
+    try {
+      await sendForm(new FormData(formElement), 'Заявка на стажировку в ППК «ВСК»');
+      formElement.reset();
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -115,8 +107,7 @@ export default function InternshipPage() {
             <span className="eyebrow eyebrow-light">03 / АНКЕТА</span>
             <h2>Готов начать?</h2>
             <p>
-              Заполни форму. Мы подготовим письмо на корпоративную почту —
-              останется проверить его и нажать «Отправить» в своём почтовом приложении.
+              Заполни анкету — заявка отправится напрямую на электронную почту.
             </p>
             <div className="application-note">
               <CheckCircle2 size={19} />
@@ -127,8 +118,12 @@ export default function InternshipPage() {
           <form className="application-form" onSubmit={handleSubmit}>
             <h3>Анкета кандидата</h3>
             <label>
-              Имя и фамилия
-              <input name="name" type="text" placeholder="Как к тебе обращаться" required />
+              Имя
+              <input name="firstName" type="text" autoComplete="given-name" placeholder="Имя" required />
+            </label>
+            <label>
+              Фамилия
+              <input name="lastName" type="text" autoComplete="family-name" placeholder="Фамилия" required />
             </label>
             <label>
               Электронная почта
@@ -151,16 +146,29 @@ export default function InternshipPage() {
               Комментарий
               <textarea name="message" rows="3" placeholder="Расскажи немного о себе (необязательно)" />
             </label>
-            <button type="submit" className="button button-blue form-submit">
-              Подготовить письмо <ArrowRight size={18} />
+            <div className="internship-honeypot" aria-hidden="true">
+              <label>Не заполняйте это поле<input name="_honey" type="text" tabIndex="-1" autoComplete="off" /></label>
+            </div>
+            <label className="application-consent">
+              <input name="consent" type="checkbox" value="Согласие дано" required />
+              <span>Согласен(на) на передачу указанных данных для ответа на заявку.</span>
+            </label>
+            <button type="submit" className="button button-blue form-submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}
+              {status !== 'sending' && <ArrowRight size={18} />}
             </button>
-            {submitted && (
-              <p className="form-status" role="status">
-                Проверь, открылось ли почтовое приложение. Заявка ещё не отправлена — её нужно подтвердить там.
+            {status === 'success' && (
+              <p className="form-status form-status-success" role="status">
+                Заявка принята сервисом отправки. Спасибо!
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="form-status form-status-error" role="alert">
+                Не удалось отправить заявку. Проверь подключение и попробуй ещё раз.
               </p>
             )}
             <p className="form-footnote">
-              Форма использует почтовое приложение на устройстве и не сохраняет данные на сайте.
+              Тестовая версия: заявки отправляются через FormSubmit на временный адрес. Перед запуском адрес нужно заменить на корпоративный.
             </p>
           </form>
         </div>
