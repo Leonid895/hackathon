@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, X } from 'lucide-react';
 import { sendForm } from '../utils/submitForm.js';
 import './ContactModal.css';
@@ -48,7 +49,7 @@ export default function ContactModal({ onClose }) {
     }
   }
 
-  return (
+  return createPortal(
     <div className="contact-modal-backdrop" onMouseDown={handleBackdropMouseDown}>
       <section
         className="contact-modal"
@@ -143,6 +144,7 @@ export default function ContactModal({ onClose }) {
           </p>
         </form>
       </section>
-    </div>
+    </div>,
+    document.body
   );
 }
