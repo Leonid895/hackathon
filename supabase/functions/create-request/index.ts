@@ -48,12 +48,7 @@ async function sha256(value: string): Promise<string> {
 }
 
 function getClientFingerprint(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  const connecting = request.headers.get('cf-connecting-ip')?.trim();
-  const realIp = request.headers.get('x-real-ip')?.trim();
-  const ip = forwarded || connecting || realIp || 'unknown';
-  const userAgent = (request.headers.get('user-agent') || 'unknown').slice(0, 180);
-  return `${ip}|${userAgent}`;
+  return request.headers.get('cf-connecting-ip')?.trim() || 'unknown';
 }
 
 function getRequestKind(value: unknown): RequestKind | null {
