@@ -33,7 +33,7 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <div className="home-hero-inner">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal>
             <span className="eyebrow eyebrow-light">ВОЗМОЖНОСТИ ДЛЯ МОЛОДЁЖИ</span>
             <h1>Начни карьеру в военно-строительной компании</h1>
             <p>
@@ -54,7 +54,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-image-wrap">
+          <div className="hero-image-wrap" data-reveal>
             <img src={heroImage} alt="Строительная деятельность ППК «ВСК»" />
             <div className="hero-image-caption">
               <strong>Твой профессиональный старт</strong>
@@ -70,7 +70,7 @@ export default function HomePage() {
       </section>
 
       <section className="section about-section" id="about">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <span className="eyebrow">01 / О ДВИЖЕНИИ</span>
           <h2>Актив молодёжи ППК «ВСК»</h2>
           <p>
@@ -81,17 +81,17 @@ export default function HomePage() {
         </div>
 
         <div className="about-features">
-          <article className="feature-card">
+          <article className="feature-card" data-reveal>
             <span className="feature-icon"><GraduationCap size={23} /></span>
             <h3>Профессиональный старт</h3>
             <p>Практика и стажировки, которые помогают применить знания в реальных задачах.</p>
           </article>
-          <article className="feature-card">
+          <article className="feature-card" data-reveal>
             <span className="feature-icon"><Users size={23} /></span>
             <h3>Сильное окружение</h3>
             <p>Общение с молодыми специалистами, наставниками и экспертами компании.</p>
           </article>
-          <article className="feature-card">
+          <article className="feature-card" data-reveal>
             <span className="feature-icon"><Building2 size={23} /></span>
             <h3>Большие проекты</h3>
             <p>Знакомство с современной строительной отраслью и масштабными объектами.</p>
@@ -100,7 +100,7 @@ export default function HomePage() {
       </section>
 
       <section className="section team-section">
-        <div className="section-heading section-heading-row">
+        <div className="section-heading section-heading-row" data-reveal>
           <div>
             <span className="eyebrow">02 / КОМАНДА</span>
             <h2>Наши молодые специалисты</h2>
@@ -110,7 +110,7 @@ export default function HomePage() {
 
         <div className="specialist-grid">
           {specialists.map((person) => (
-            <article className="specialist-card" key={person.number}>
+            <article className="specialist-card" data-reveal key={person.number}>
               <div className="specialist-number">{person.number}</div>
               <div className="specialist-symbol">{person.title.slice(0, 1)}</div>
               <div>
@@ -123,7 +123,7 @@ export default function HomePage() {
       </section>
 
       <section className="section events-section" id="events">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <span className="eyebrow eyebrow-light">03 / ВСТРЕЧИ И СОБЫТИЯ</span>
           <h2>Мероприятия Актива</h2>
           <p>Знакомься с отраслью не только по учебникам — участвуй, задавай вопросы и пробуй новое.</p>
@@ -131,7 +131,7 @@ export default function HomePage() {
 
         <div className="event-grid">
           {eventFormats.map((event) => (
-            <article className="event-card" key={event.number}>
+            <article className="event-card" data-reveal key={event.number}>
               <div className="event-card-top">
                 <span>{event.label}</span>
                 <span>{event.number}</span>
@@ -147,7 +147,7 @@ export default function HomePage() {
       </section>
 
       <section className="calendar-strip">
-        <div>
+        <div data-reveal>
           <span className="eyebrow">04 / АФИША</span>
           <h2>Ближайшие мероприятия</h2>
           <p>
@@ -155,13 +155,13 @@ export default function HomePage() {
             в официальном канале компании.
           </p>
         </div>
-        <a className="button button-blue" href={contacts.maxChannel} target="_blank" rel="noreferrer">
+        <a data-reveal className="button button-blue" href={contacts.maxChannel} target="_blank" rel="noreferrer">
           Смотреть афишу <ArrowUpRight size={17} />
         </a>
       </section>
 
       <section className="section opportunities-section">
-        <div className="section-heading section-heading-row">
+        <div className="section-heading section-heading-row" data-reveal>
           <div>
             <span className="eyebrow">05 / КАРЬЕРА</span>
             <h2>Стажировки и практика</h2>
@@ -173,7 +173,7 @@ export default function HomePage() {
 
         <div className="areas-grid">
           {internshipAreas.map((area) => (
-            <Link className="area-card" to="/internship" key={area.number}>
+            <Link className="area-card" data-reveal to="/internship" key={area.number}>
               <div className="area-card-top">
                 <span>{area.type}</span>
                 <span>{area.number}</span>
@@ -185,7 +185,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="opportunity-banner">
+        <div className="opportunity-banner" data-reveal>
           <div>
             <span className="eyebrow eyebrow-light">СЛЕДУЮЩИЙ ШАГ</span>
             <h3>Готов попробовать себя в деле?</h3>
@@ -198,7 +198,7 @@ export default function HomePage() {
       </section>
 
       <section className="contact-banner" id="contacts">
-        <div>
+        <div data-reveal>
           <span className="eyebrow eyebrow-light">БУДЕМ НА СВЯЗИ</span>
           <h2>Есть вопросы? Напиши нам.</h2>
           <p>
@@ -206,7 +206,7 @@ export default function HomePage() {
             по электронной почте или через официальный канал.
           </p>
         </div>
-        <div className="contact-actions">
+        <div className="contact-actions" data-reveal>
           <button className="button button-blue" type="button" onClick={openContact}>
             Написать нам <ArrowUpRight size={17} />
           </button>
