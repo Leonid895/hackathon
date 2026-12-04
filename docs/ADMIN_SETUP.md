@@ -109,7 +109,7 @@ The staff functions require a valid Supabase user session and independently chec
 ## 6. Frontend connection (next implementation step)
 
 The next code change will:
-- add Supabase client configuration using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`;
+- add Supabase client configuration using `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`;
 - connect the current contact and internship forms to `create-request`, without changing their appearance or wording;
 - add the hidden `/#/admin/*` routes and sign-in flow;
 - build the request dashboard and staff management interface.
