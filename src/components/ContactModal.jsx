@@ -7,6 +7,11 @@ import './ContactModal.css';
 export default function ContactModal({ onClose }) {
   const [status, setStatus] = useState('idle');
   const firstNameRef = useRef(null);
+  const statusRef = useRef(status);
+
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -15,7 +20,7 @@ export default function ContactModal({ onClose }) {
     firstNameRef.current?.focus();
 
     function handleKeyDown(event) {
-      if (event.key === 'Escape' && status !== 'sending') {
+      if (event.key === 'Escape' && statusRef.current !== 'sending') {
         onClose();
       }
     }
@@ -27,7 +32,7 @@ export default function ContactModal({ onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
       previousActiveElement?.focus?.();
     };
-  }, [onClose, status]);
+  }, [onClose]);
 
   async function handleSubmit(event) {
     event.preventDefault();
