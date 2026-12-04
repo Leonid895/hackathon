@@ -1,11 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
+import ContactModal from './ContactModal.jsx';
 import './SiteLayout.css';
 
 export default function SiteLayout() {
   const location = useLocation();
+  const [contactOpen, setContactOpen] = useState(false);
+  const openContact = () => setContactOpen(true);
 
   useEffect(() => {
     // When a section is requested, the page itself will scroll to it.
@@ -15,11 +18,12 @@ export default function SiteLayout() {
 
   return (
     <div className="site-shell">
-      <SiteHeader />
+      <SiteHeader onContactClick={openContact} />
       <main>
-        <Outlet />
+        <Outlet context={{ openContact }} />
       </main>
       <SiteFooter />
+      {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
     </div>
   );
 }
