@@ -1,0 +1,35 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #111827;
+  background: #fff;
+  line-height: 1.55;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eef1f5;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 64px;
+}
