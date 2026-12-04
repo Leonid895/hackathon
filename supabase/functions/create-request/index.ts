@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { getCorsHeaders, isAllowedOrigin } from '../_shared/cors.ts';
+import { getSupabaseSecretKey } from '../_shared/supabase-keys.ts';
 
 type RequestKind = 'contact' | 'internship';
 
@@ -150,7 +151,7 @@ Deno.serve(async (request: Request) => {
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const serviceRoleKey = getSupabaseSecretKey();
 
   if (!supabaseUrl || !serviceRoleKey) {
     console.error('Supabase server environment is not configured.');
