@@ -41,7 +41,7 @@ export default function InternshipPage() {
     <>
       <section className="internship-hero">
         <div className="internship-hero-inner">
-          <div>
+          <div className="internship-hero-copy" data-reveal>
             <span className="eyebrow eyebrow-light">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span>
             <h1>Начни карьеру со стройки будущего</h1>
             <p>
@@ -59,14 +59,14 @@ export default function InternshipPage() {
               Заполнить анкету <ArrowRight size={18} />
             </a>
           </div>
-          <div className="internship-hero-image">
+          <div className="internship-hero-image" data-reveal>
             <img src={heroImage} alt="Строительная площадка ППК «ВСК»" />
           </div>
         </div>
       </section>
 
       <section className="section internship-benefits">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <span className="eyebrow">01 / ПОЧЕМУ ВСК</span>
           <h2>Первый опыт, который имеет значение</h2>
           <p>Стажировка — это возможность учиться на практике, задавать вопросы и постепенно брать на себя новые задачи.</p>
@@ -74,7 +74,7 @@ export default function InternshipPage() {
 
         <div className="benefits-grid">
           {internshipBenefits.map((benefit) => (
-            <article className="benefit-card" key={benefit.number}>
+            <article className="benefit-card" data-reveal key={benefit.number}>
               <span>{benefit.number}</span>
               <h3>{benefit.title}</h3>
               <p>{benefit.text}</p>
@@ -84,7 +84,7 @@ export default function InternshipPage() {
       </section>
 
       <section className="section internship-roles">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <span className="eyebrow">02 / НАПРАВЛЕНИЯ</span>
           <h2>Кого мы ждём</h2>
           <p>Выбери направление, которое ближе к твоей специальности и интересам.</p>
@@ -92,7 +92,7 @@ export default function InternshipPage() {
 
         <div className="internship-role-grid">
           {internshipAreas.map((area) => (
-            <article className="internship-role-card" key={area.number}>
+            <article className="internship-role-card" data-reveal key={area.number}>
               <span>{area.number}</span>
               <div>
                 <small>{area.type}</small>
@@ -106,7 +106,7 @@ export default function InternshipPage() {
 
       <section className="application-section" id="application">
         <div className="application-inner">
-          <div className="application-copy">
+          <div className="application-copy" data-reveal>
             <span className="eyebrow eyebrow-light">03 / АНКЕТА</span>
             <h2>Готов начать?</h2>
             <p>
@@ -118,7 +118,7 @@ export default function InternshipPage() {
             </div>
           </div>
 
-          <form className="application-form" onSubmit={handleSubmit}>
+          <form className="application-form" data-reveal onSubmit={handleSubmit}>
             <h3>Анкета кандидата</h3>
             <label>
               Имя
@@ -171,7 +171,7 @@ export default function InternshipPage() {
               </p>
             )}
             <p className="form-footnote">
-              Тестовая версия: заявки отправляются через FormSubmit на временный адрес. Перед запуском адрес нужно заменить на корпоративный.
+              Укажи актуальные контактные данные — ответ придёт на оставленную электронную почту.
             </p>
           </form>
         </div>

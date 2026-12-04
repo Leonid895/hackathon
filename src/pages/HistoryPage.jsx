@@ -9,7 +9,7 @@ export default function HistoryPage() {
     <>
       <section className="history-intro">
         <div className="history-intro-inner">
-          <div className="history-copy">
+          <div className="history-copy" data-reveal>
             <span className="eyebrow">О ДВИЖЕНИИ / ИСТОРИЯ</span>
             <h1>История создания</h1>
             <p>
@@ -23,14 +23,14 @@ export default function HistoryPage() {
             </p>
           </div>
 
-          <div className="history-image">
+          <div className="history-image" data-reveal>
             <img src={historyHeroImage} alt="История и команда ППК «ВСК»" />
           </div>
         </div>
       </section>
 
       <section className="history-projects section">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <span className="eyebrow">01 / ПРОЕКТЫ</span>
           <h2>Работа, которую видно</h2>
           <p>
@@ -40,7 +40,7 @@ export default function HistoryPage() {
         </div>
 
         <div className="history-project-layout">
-          <div className="history-year-card">
+          <div className="history-year-card" data-reveal>
             <img src={achievementsImage} alt="Строительный проект ППК «ВСК»" />
             <div className="history-year-overlay">
               <span>ППК «ВСК»</span>
@@ -51,7 +51,7 @@ export default function HistoryPage() {
 
           <div className="history-project-grid">
             {historyProjects.map((project) => (
-              <article className="history-project-card" key={project.number}>
+              <article className="history-project-card" data-reveal key={project.number}>
                 <span className="project-number">{project.number}</span>
                 <span className="project-place">{project.place}</span>
                 <h3>{project.title}</h3>
@@ -64,7 +64,7 @@ export default function HistoryPage() {
 
       <section className="history-goals">
         <div className="section">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <span className="eyebrow eyebrow-light">02 / ПРИОРИТЕТЫ</span>
             <h2>Цели и задачи</h2>
             <p>Работать с ответственностью, развиваться и создавать возможности для будущих специалистов.</p>
@@ -72,7 +72,7 @@ export default function HistoryPage() {
 
           <div className="goals-grid">
             {movementGoals.map((goal) => (
-              <article className="goal-card" key={goal.number}>
+              <article className="goal-card" data-reveal key={goal.number}>
                 <span>{goal.number}</span>
                 <h3>{goal.title}</h3>
                 <p>{goal.text}</p>
@@ -80,7 +80,7 @@ export default function HistoryPage() {
             ))}
           </div>
 
-          <div className="history-quote">
+          <div className="history-quote" data-reveal>
             <span>НАШ ПОДХОД</span>
             <p>«Только дела. Только факты». За каждым проектом стоят люди, знания и ежедневная работа.</p>
           </div>

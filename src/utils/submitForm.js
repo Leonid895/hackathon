@@ -19,7 +19,6 @@ function getTemplateParams(formData, requestType) {
       timeStyle: 'short',
     }),
     page_url: window.location.href,
-    consent: values.consent ? 'Согласие дано' : 'Не указано',
   };
 }
 
