@@ -248,8 +248,44 @@
 .form-status {
   padding: 11px 13px;
   border-radius: 7px;
-  background: #edf4ff;
-  color: #24529b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.form-status-success {
+  background: #edf7f0;
+  color: #24633b;
+}
+
+.form-status-error {
+  background: #fff0ef;
+  color: #a53a35;
+}
+
+.application-consent {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row !important;
+  gap: 9px !important;
+  color: #69778b !important;
+  font-size: 10px !important;
+  line-height: 1.5;
+}
+
+.application-consent input {
+  width: 15px;
+  min-height: 15px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--blue);
+}
+
+.internship-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 @media (max-width: 900px) {
