@@ -28,7 +28,7 @@ export default function InternshipPage() {
     setErrorMessage('');
 
     try {
-      await sendForm(new FormData(formElement), 'Заявка на стажировку в ППК «ВСК»');
+      await sendForm(new FormData(formElement), 'internship');
       formElement.reset();
       setStatus('success');
     } catch (error) {

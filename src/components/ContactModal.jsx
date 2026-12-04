@@ -42,7 +42,7 @@ export default function ContactModal({ onClose }) {
     setErrorMessage('');
 
     try {
-      await sendForm(new FormData(formElement), 'Обращение с сайта ППК «ВСК»');
+      await sendForm(new FormData(formElement), 'contact');
       formElement.reset();
       setStatus('success');
     } catch (error) {
