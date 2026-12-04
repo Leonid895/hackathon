@@ -302,6 +302,9 @@ declare
   v_current_role public.app_role;
   v_admin_count integer;
 begin
+  -- Serialize role changes so two concurrent demotions cannot remove the last admin.
+  perform pg_catalog.pg_advisory_xact_lock(8273641);
+
   if not exists (
     select 1
     from public.user_roles
