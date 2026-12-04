@@ -1,0 +1,14 @@
+# Run "npx supabase link --project-ref YOUR_PROJECT_REF" after creating the project.
+project_id = "vsk-youth-portal"
+
+# Public request intake does not require an employee session.
+# The function performs validation, rate limiting, and writes via a server-only key.
+[functions.create-request]
+verify_jwt = false
+
+# Staff administration is restricted to authenticated administrators.
+[functions.invite-staff]
+verify_jwt = true
+
+[functions.update-staff-role]
+verify_jwt = true
