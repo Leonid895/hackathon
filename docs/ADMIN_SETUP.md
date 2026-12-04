@@ -21,7 +21,7 @@ Physical deletion of requests is intentionally not exposed. Use the `archived` s
 
 1. Create a project in the Supabase Dashboard.
 2. Select a region approved by the organization for its personal-data processing requirements. Do not select a region based only on latency.
-3. Save the project reference, Project URL, and publishable/anon key. Never put a secret/service-role key in the React application or GitHub Pages build.
+3. Save the project reference, Project URL, and publishable key. Never put a secret/service-role key in the React application or GitHub Pages build.
 4. In **Authentication → URL Configuration**, add the deployed website URL to the allowed redirect URLs:
    `https://leonid895.github.io/hackathon/`
 
@@ -90,9 +90,9 @@ npx supabase secrets set \
   EMAILJS_PUBLIC_KEY=YOUR_EMAILJS_PUBLIC_KEY
 ```
 
-Supabase provides the project URL and server-side service-role key to Edge Functions. Do not copy the service-role key into this repository. Do not set it as a `VITE_*` variable.
+Supabase automatically provides `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS`, and `SUPABASE_SECRET_KEYS` to Edge Functions. The code prefers the modern publishable/secret key maps and falls back to the legacy `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` variables for older projects. Do not copy a secret key into this repository or set it as a `VITE_*` variable.
 
-The EmailJS public key is not a private key, but it is kept in function configuration here so the public website can submit requests through one backend endpoint. No EmailJS Private Key is needed.
+The EmailJS public key is not a private key, but it is kept in function configuration here so the public website can submit requests through one backend endpoint. No EmailJS Private Key is needed. Supabase-injected API key maps are platform variables; do not try to add them with `supabase secrets set`.
 
 ## 5. Deploy the functions
 
