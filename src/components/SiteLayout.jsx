@@ -11,7 +11,7 @@ export default function SiteLayout() {
     // When a section is requested, the page itself will scroll to it.
     if (location.search) return;
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   return (
     <div className="site-shell">
