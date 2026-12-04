@@ -59,6 +59,15 @@ function getRequestKind(value: unknown): RequestKind | null {
   return value === 'contact' || value === 'internship' ? value : null;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 async function sendEmailNotification(
   requestRow: {
     id: string;
@@ -90,12 +99,12 @@ async function sendEmailNotification(
     request_type: requestRow.request_type === 'internship'
       ? 'Заявка на стажировку в ППК «ВСК»'
       : 'Обращение с сайта ППК «ВСК»',
-    sender_name: [requestRow.first_name, requestRow.last_name].filter(Boolean).join(' '),
-    email: requestRow.email,
-    phone: requestRow.phone || 'Не указан',
-    topic: requestRow.topic || 'Не указана',
-    position: requestRow.position || 'Не указано',
-    message: requestRow.message || 'Сообщение не добавлено',
+    sender_name: escapeHtml([requestRow.first_name, requestRow.last_name].filter(Boolean).join(' ')),
+    email: escapeHtml(requestRow.email),
+    phone: escapeHtml(requestRow.phone || 'Не указан'),
+    topic: escapeHtml(requestRow.topic || 'Не указана'),
+    position: escapeHtml(requestRow.position || 'Не указано'),
+    message: escapeHtml(requestRow.message || 'Сообщение не добавлено'),
     submitted_at: submittedAt,
     page_url: requestRow.source_page || 'https://leonid895.github.io/hackathon/',
   };
@@ -175,7 +184,9 @@ Deno.serve(async (request: Request) => {
     const position = cleanText(payload.position, 160) || null;
     const message = cleanText(payload.message, 5000);
     const consent = payload.consent === true;
-    const sourcePage = cleanText(payload.sourcePage, 500) || null;
+    const sourcePage = requestType === 'internship'
+      ? 'https://leonid895.github.io/hackathon/#/internship'
+      : 'https://leonid895.github.io/hackathon/#/';
 
     if (!requestType || !firstName || !lastName || !isValidEmail(email) || !consent) {
       return jsonResponse({ error: 'Проверьте обязательные поля и согласие на обработку данных.' }, 400, cors);
@@ -197,7 +208,8 @@ Deno.serve(async (request: Request) => {
       },
     });
 
-    const fingerprint = await sha256(getClientFingerprint(request));
+    // Salt the fingerprint with a server-only key so it cannot be reversed from the DB.
+    const fingerprint = await sha256(`${serviceRoleKey}:${getClientFingerprint(request)}`);
     const { data: withinLimit, error: rateLimitError } = await adminClient.rpc(
       'consume_request_rate_limit',
       {
