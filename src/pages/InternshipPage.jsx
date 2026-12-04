@@ -9,6 +9,7 @@ const heroImage = `${import.meta.env.BASE_URL}hero.jpg`;
 
 export default function InternshipPage() {
   const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const location = useLocation();
 
   useEffect(() => {
@@ -24,12 +25,14 @@ export default function InternshipPage() {
     event.preventDefault();
     const formElement = event.currentTarget;
     setStatus('sending');
+    setErrorMessage('');
 
     try {
       await sendForm(new FormData(formElement), 'Заявка на стажировку в ППК «ВСК»');
       formElement.reset();
       setStatus('success');
-    } catch {
+    } catch (error) {
+      setErrorMessage(error.message);
       setStatus('error');
     }
   }
@@ -164,7 +167,7 @@ export default function InternshipPage() {
             )}
             {status === 'error' && (
               <p className="form-status form-status-error" role="alert">
-                Не удалось отправить заявку. Проверь подключение и попробуй ещё раз.
+                {errorMessage}
               </p>
             )}
             <p className="form-footnote">

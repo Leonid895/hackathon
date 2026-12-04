@@ -6,6 +6,7 @@ import './ContactModal.css';
 
 export default function ContactModal({ onClose }) {
   const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const firstNameRef = useRef(null);
   const statusRef = useRef(status);
 
@@ -38,12 +39,14 @@ export default function ContactModal({ onClose }) {
     event.preventDefault();
     const formElement = event.currentTarget;
     setStatus('sending');
+    setErrorMessage('');
 
     try {
       await sendForm(new FormData(formElement), 'Обращение с сайта ППК «ВСК»');
       formElement.reset();
       setStatus('success');
-    } catch {
+    } catch (error) {
+      setErrorMessage(error.message);
       setStatus('error');
     }
   }
@@ -140,7 +143,7 @@ export default function ContactModal({ onClose }) {
           )}
           {status === 'error' && (
             <p className="contact-status contact-status-error" role="alert">
-              Не удалось отправить сообщение. Проверьте подключение к интернету и попробуйте ещё раз.
+              {errorMessage}
             </p>
           )}
 
