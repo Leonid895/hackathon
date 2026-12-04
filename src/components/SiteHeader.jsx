@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { contacts } from '../data/siteContent.js';
 
-export default function SiteHeader() {
+export default function SiteHeader({ onContactClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -16,7 +15,6 @@ export default function SiteHeader() {
 
   const onHome = location.pathname === '/' && !section;
   const onEvents = location.pathname === '/' && section === 'events';
-  const writeLink = contacts.managerMax || contacts.maxChannel;
 
   return (
     <header className="site-header">
@@ -64,11 +62,21 @@ export default function SiteHeader() {
           >
             Контакты
           </button>
+          <button
+            className="nav-link mobile-contact-link"
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onContactClick();
+            }}
+          >
+            Написать
+          </button>
         </nav>
 
-        <a className="header-contact" href={writeLink} target="_blank" rel="noreferrer">
+        <button className="header-contact" type="button" onClick={onContactClick}>
           Написать <ArrowUpRight size={16} />
-        </a>
+        </button>
       </div>
     </header>
   );
