@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Новое обращение — Актив молодёжи ППК «ВСК»</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .email-shell { padding: 18px 10px !important; }
+      .email-card { border-radius: 12px !important; }
+      .email-content { padding: 26px 20px !important; }
+      .header-inner { padding: 25px 20px !important; }
+      .details-cell { display: block !important; width: 100% !important; padding: 0 0 16px !important; }
+      .message-box { padding: 17px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#eef2f7; font-family:Arial, Helvetica, sans-serif; color:#15243d;">
+  <div class="email-shell" style="width:100%; padding:38px 14px; background-color:#eef2f7;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">
+      <tr>
+        <td align="center">
+          <table class="email-card" role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" style="width:100%; max-width:620px; border-collapse:separate; border-spacing:0; overflow:hidden; background:#ffffff; border:1px solid #e0e6ee; border-radius:16px;">
+            <tr>
+              <td class="header-inner" style="padding:30px 36px 27px; background-color:#101f39; border-bottom:5px solid #d5b46a;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td valign="middle" width="54">
+                      <div style="width:46px; height:46px; line-height:46px; text-align:center; border-radius:10px; background:#ffffff; color:#142542; font-size:15px; font-weight:800; letter-spacing:-1px;">ВСК</div>
+                    </td>
+                    <td valign="middle" style="padding-left:13px;">
+                      <div style="color:#ffffff; font-size:11px; line-height:16px; font-weight:700; letter-spacing:2px;">АКТИВ МОЛОДЁЖИ</div>
+                      <div style="margin-top:4px; color:#aebbd0; font-size:10px; line-height:15px; letter-spacing:1px;">ВОЕННО-СТРОИТЕЛЬНАЯ КОМПАНИЯ</div>
+                    </td>
+                  </tr>
+                </table>
+                <div style="padding-top:27px; color:#d5b46a; font-size:10px; line-height:16px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;">Новое сообщение с сайта</div>
+                <div style="padding-top:7px; color:#ffffff; font-size:27px; line-height:34px; font-weight:700;">{{request_type}}</div>
+                <div style="padding-top:9px; color:#bdc9d9; font-size:12px; line-height:18px;">Поступило {{submitted_at}}</div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="email-content" style="padding:34px 36px 30px;">
+                <div style="padding-bottom:18px; color:#7b8799; font-size:10px; line-height:15px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">Информация об отправителе</div>
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td class="details-cell" width="50%" valign="top" style="padding:0 12px 19px 0;">
+                      <div style="color:#8995a5; font-size:10px; line-height:15px;">Имя и фамилия</div>
+                      <div style="padding-top:4px; color:#172844; font-size:14px; line-height:20px; font-weight:700;">{{sender_name}}</div>
+                    </td>
+                    <td class="details-cell" width="50%" valign="top" style="padding:0 0 19px 12px;">
+                      <div style="color:#8995a5; font-size:10px; line-height:15px;">Электронная почта</div>
+                      <div style="padding-top:4px; color:#1e5ab4; font-size:14px; line-height:20px; font-weight:700; word-break:break-word;">{{email}}</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="details-cell" width="50%" valign="top" style="padding:0 12px 19px 0;">
+                      <div style="color:#8995a5; font-size:10px; line-height:15px;">Телефон</div>
+                      <div style="padding-top:4px; color:#172844; font-size:13px; line-height:20px;">{{phone}}</div>
+                    </td>
+                    <td class="details-cell" width="50%" valign="top" style="padding:0 0 19px 12px;">
+                      <div style="color:#8995a5; font-size:10px; line-height:15px;">Тема обращения</div>
+                      <div style="padding-top:4px; color:#172844; font-size:13px; line-height:20px; font-weight:700;">{{topic}}</div>
+                    </td>
+                  </tr>
+                </table>
+
+                <div style="height:1px; background:#e9edf3; font-size:1px; line-height:1px;">&nbsp;</div>
+
+                <div style="padding:22px 0 11px; color:#7b8799; font-size:10px; line-height:15px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">Сообщение</div>
+                <div class="message-box" style="padding:20px 21px; border-left:3px solid #d5b46a; border-radius:0 9px 9px 0; background-color:#f5f7fa; color:#253650; font-size:14px; line-height:23px; white-space:pre-wrap; word-break:break-word;">{{message}}</div>
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:23px; border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:11px 0; border-bottom:1px solid #edf0f4;">
+                      <span style="color:#8995a5; font-size:11px;">Направление стажировки</span>
+                    </td>
+                    <td align="right" style="padding:11px 0; border-bottom:1px solid #edf0f4; color:#253650; font-size:11px; font-weight:700;">{{position}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:11px 0;">
+                      <span style="color:#8995a5; font-size:11px;">Согласие на обработку данных</span>
+                    </td>
+                    <td align="right" style="padding:11px 0; color:#253650; font-size:11px; font-weight:700;">{{consent}}</td>
+                  </tr>
+                </table>
+
+                <div style="padding-top:25px;">
+                  <a href="{{page_url}}" style="display:inline-block; padding:12px 18px; border-radius:7px; background-color:#1e5ab4; color:#ffffff; font-size:12px; line-height:16px; font-weight:700; text-decoration:none;">Открыть сайт</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px 36px; border-top:1px solid #e9edf3; background-color:#fafbfd;">
+                <div style="color:#718096; font-size:10px; line-height:17px;">Автоматическое уведомление с сайта Актива молодёжи ППК «ВСК».</div>
+                <div style="padding-top:4px; color:#a0aaba; font-size:10px; line-height:16px;">Чтобы ответить отправителю, используйте кнопку «Ответить» в почтовом клиенте.</div>
+                <div style="padding-top:12px; color:#a0aaba; font-size:10px; line-height:16px;">
+                  <a href="https://vskmo.ru/" style="color:#54709a; text-decoration:none;">Официальный сайт ППК «ВСК»</a>
+                  &nbsp;&nbsp;·&nbsp;&nbsp;
+                  <a href="https://max.ru/vskmo" style="color:#54709a; text-decoration:none;">Канал в MAX</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <div style="padding:17px 10px 0; color:#9aa5b4; font-size:10px; line-height:16px; text-align:center;">ППК «Военно-строительная компания» · Актив молодёжи</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
