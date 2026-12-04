@@ -5,7 +5,15 @@ export const contacts = {
   maxChannel: 'https://max.ru/vskmo',
   // Персональную ссылку руководителя можно добавить сюда, когда она будет известна.
   managerMax: '',
+  // Для тестового запуска; перед публикацией заменить на адрес компании.
+  formEndpoint: 'https://formsubmit.co/ajax/truhin.leo@yandex.ru',
 };
+
+export const socialLinks = [
+  { label: 'ВКонтакте', href: 'https://vk.com/vskmo' },
+  { label: 'Telegram', href: 'https://t.me/vskmo' },
+  { label: 'МАХ', href: 'https://max.ru/vskmo' },
+];
 
 export const specialists = [
   {
