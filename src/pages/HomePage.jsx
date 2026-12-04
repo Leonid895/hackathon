@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useOutletContext } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Building2, GraduationCap, Users } from 'lucide-react';
 import {
   eventFormats,
@@ -14,6 +14,7 @@ const heroImage = `${import.meta.env.BASE_URL}hero.jpg`;
 
 export default function HomePage() {
   const location = useLocation();
+  const { openContact } = useOutletContext();
 
   useEffect(() => {
     const section = new URLSearchParams(location.search).get('section');
@@ -206,9 +207,9 @@ export default function HomePage() {
           </p>
         </div>
         <div className="contact-actions">
-          <a className="button button-blue" href={'mailto:' + contacts.email}>
-            Написать на почту <ArrowUpRight size={17} />
-          </a>
+          <button className="button button-blue" type="button" onClick={openContact}>
+            Написать нам <ArrowUpRight size={17} />
+          </button>
           <a className="contact-secondary" href={contacts.maxChannel} target="_blank" rel="noreferrer">
             МАХ «Военстрой» <ArrowUpRight size={16} />
           </a>
