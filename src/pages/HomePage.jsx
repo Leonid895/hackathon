@@ -138,7 +138,7 @@ export default function HomePage() {
               </div>
               <h3>{event.title}</h3>
               <p>{event.text}</p>
-              <Link to="/internship" className="event-more">
+              <Link to="/events" className="event-more">
                 Узнать о возможностях <ArrowUpRight size={16} />
               </Link>
             </article>
