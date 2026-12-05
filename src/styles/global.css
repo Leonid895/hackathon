@@ -5,6 +5,7 @@
   color: #17243b;
   background: #f5f7fa;
   font-synthesis: none;
+  font-size: 17px;
   text-rendering: optimizeLegibility;
   --navy: #101f39;
   --navy-soft: #1a2e4d;
@@ -62,6 +63,7 @@ html.motion-ready main [data-reveal-delay="3"] { transition-delay: 250ms; }
 
 body {
   margin: 0;
+  font-size: 17px;
   min-width: 320px;
   min-height: 100vh;
   background: #f5f7fa;
@@ -81,6 +83,17 @@ button {
 
 a {
   color: inherit;
+}
+
+/* Более читаемая мелкая типографика в шапке и основном содержимом. */
+.site-shell > header,
+.site-shell > main {
+  -webkit-text-size-adjust: 110%;
+  text-size-adjust: 110%;
+}
+
+.site-shell > main :where(p, li, a, button, label, input, select, textarea, small, span, strong, td, th, figcaption, time) {
+  font-size: max(1.06em, 14px);
 }
 
 img {
@@ -108,9 +121,4 @@ h1, h2, h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-/* Немного увеличиваем интерфейс, не затрагивая футер. */
-.site-shell > :not(.site-footer),
-#root > :not(.site-shell) {
-  zoom: 1.06;
 }
