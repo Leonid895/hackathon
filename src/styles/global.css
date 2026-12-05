@@ -109,3 +109,8 @@ h1, h2, h3 {
     animation-iteration-count: 1 !important;
   }
 }
+/* Немного увеличиваем интерфейс, не затрагивая футер. */
+.site-shell > :not(.site-footer),
+#root > :not(.site-shell) {
+  zoom: 1.06;
+}
