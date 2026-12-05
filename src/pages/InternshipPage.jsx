@@ -5,7 +5,7 @@ import { internshipAreas, internshipBenefits } from '../data/siteContent.js';
 import { sendForm } from '../utils/submitForm.js';
 import './InternshipPage.css';
 
-const heroImage = `${import.meta.env.BASE_URL}hero.jpg`;
+const heroImage = `${import.meta.env.BASE_URL}hero2.jpg`;
 
 export default function InternshipPage() {
   const [status, setStatus] = useState('idle');
