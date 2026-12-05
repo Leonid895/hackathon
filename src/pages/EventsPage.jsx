@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { supabase } from '../lib/supabase.js';
 import { ArrowDownRight, ArrowUpRight, CalendarDays, MapPin, Users } from 'lucide-react';
 import './EventsPage.css';
 
-const events = [
+const fallbackEvents = [
   {
     id: 'moscow-2024',
     year: '2024',
@@ -65,13 +66,35 @@ const events = [
   },
 ];
 
-const filters = ['Все', '2024', '2023'];
+
 
 export default function EventsPage() {
   const [activeYear, setActiveYear] = useState('Все');
+  const [events, setEvents] = useState(fallbackEvents);
+
+  useEffect(() => {
+    let active = true;
+    async function loadEvents() {
+      const { data, error } = await supabase.from('events').select('*').order('event_date', { ascending: false });
+      if (!error && active && data) {
+        setEvents(data.map((event) => ({
+          ...event,
+          year: String(event.event_date).slice(0, 4),
+          date: event.end_date ? `${event.event_date} — ${event.end_date}` : event.event_date,
+          venue: event.venue || event.city,
+          source: event.source_url,
+          sourceLabel: event.source_label,
+        })));
+      }
+    }
+    void loadEvents();
+    return () => { active = false; };
+  }, []);
+
+  const filters = useMemo(() => ['Все', ...Array.from(new Set(events.map((event) => event.year))).sort((a, b) => Number(b) - Number(a))], [events]);
   const visibleEvents = useMemo(
     () => activeYear === 'Все' ? events : events.filter((event) => event.year === activeYear),
-    [activeYear],
+    [activeYear, events],
   );
 
   return (
