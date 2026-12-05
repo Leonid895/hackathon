@@ -44,6 +44,13 @@
   letter-spacing: -0.05em;
 }
 
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  object-fit: contain;
+}
+
 .brand-copy {
   display: flex;
   flex-direction: column;
@@ -52,14 +59,14 @@
 
 .brand-copy small {
   color: var(--blue);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
 }
 
 .brand-copy strong {
-  max-width: 230px;
-  font-size: 10px;
+  max-width: 320px;
+  font-size: 14px;
   line-height: 1.35;
   letter-spacing: 0.07em;
 }
@@ -75,7 +82,7 @@
   border: 0;
   background: transparent;
   color: #536176;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -94,7 +101,7 @@
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -223,12 +230,12 @@
   }
 
   .nav-link {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .brand-copy strong {
-    max-width: 170px;
-    font-size: 9px;
+    max-width: 250px;
+    font-size: 12px;
   }
 }
 
@@ -291,13 +298,19 @@
     width: calc(100% - 32px);
   }
 
-  .brand-mark {
-    width: 42px;
-    height: 42px;
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+
+  .brand-copy small {
+    font-size: 9px;
   }
 
   .brand-copy strong {
-    max-width: 180px;
+    max-width: 205px;
+    font-size: 11px;
   }
 
   .site-footer {
