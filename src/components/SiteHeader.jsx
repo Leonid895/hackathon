@@ -20,7 +20,7 @@ export default function SiteHeader({ onContactClick }) {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">ВСК</span>
+          <img className="brand-logo" src="https://cdn.ruwiki.ru/commonswiki/files/thumb/9/90/Great_Emblem_of_the_Military_Building_Complex_of_the_Ministry_of_Defense_of_Russia.svg/800px-Great_Emblem_of_the_Military_Building_Complex_of_the_Ministry_of_Defense_of_Russia.svg.png" alt="Эмблема военно-строительного комплекса" />
           <span className="brand-copy">
             <small>АКТИВ МОЛОДЁЖИ</small>
             <strong>ВОЕННО-СТРОИТЕЛЬНАЯ КОМПАНИЯ</strong>
