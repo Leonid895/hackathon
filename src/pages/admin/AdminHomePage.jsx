@@ -40,7 +40,6 @@ export default function AdminHomePage() {
 
       {error && <p role="alert">{error}</p>}
 
-      <Link to="/admin/events">Управление мероприятиями</Link>
 
       <Link to="/admin/requests">
         Перейти к заявкам
