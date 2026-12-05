@@ -6,6 +6,7 @@ import AdminGuard from './components/admin/AdminGuard.jsx';
 import HomePage from './pages/HomePage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
 import InternshipPage from './pages/InternshipPage.jsx';
+import EventsPage from './pages/EventsPage.jsx';
 
 import AdminInvitePage from './pages/admin/AdminInvitePage.jsx';
 import AdminStaffPage from './pages/admin/AdminStaffPage.jsx';
@@ -35,6 +36,7 @@ export default function App() {
       <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/history" element={<HistoryPage />} />
+        <Route path="/events" element={<EventsPage />} />
         <Route path="/internship" element={<InternshipPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
