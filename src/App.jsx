@@ -14,6 +14,7 @@ import AdminRequestDetailPage from './pages/admin/AdminRequestDetailPage.jsx';
 import AdminLoginPage from './pages/admin/AdminLoginPage.jsx';
 import AdminHomePage from './pages/admin/AdminHomePage.jsx';
 import AdminRequestsPage from './pages/admin/AdminRequestsPage.jsx';
+import AdminEventsPage from './pages/admin/AdminEventsPage.jsx';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
 
       <Route element={<AdminGuard />}>
         <Route path="/admin" element={<AdminHomePage />} />
+        <Route path="/admin/events" element={<AdminEventsPage />} />
         <Route path="/admin/requests" element={<AdminRequestsPage />} />
         <Route
           path="/admin/requests/:id"
